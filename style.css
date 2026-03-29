@@ -1,0 +1,310 @@
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.15);
+  --accent-color: #e80f0f;
+}
+
+.light-mode {
+  --bg-color: #f5f5f5;
+  --text-color: #000000;
+  --card-bg: rgba(240, 240, 240, 0.95);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --accent-color: #c20f0f;
+}
+
+.dark-mode {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.15);
+  --accent-color: #e80f0f;
+}
+
+/* Estilos inspirados na Netflix para a página de seleção de perfis */
+
+body {
+  background-color: var(--bg-color); /* Define a cor de fundo do corpo da página */
+  color: var(--text-color); /* Define a cor do texto */
+  font-family: 'Helvetica Neue', Arial, sans-serif; /* Define a família de fontes, priorizando Helvetica Neue e fallback para Arial e sans-serif */
+  margin: 0; /* Remove todas as margens externas do elemento body */
+  padding: 0; /* Remove todo o preenchimento interno do elemento body */
+  height: 100vh; /* Define a altura do body como 100% da altura da viewport */
+  display: flex; /* Usa flexbox para layout, permitindo alinhamento flexível */
+  align-items: center; /* Centraliza verticalmente os itens filhos no container flex */
+  justify-content: center; /* Centraliza horizontalmente os itens filhos no container flex */
+  overflow: hidden; /* Oculta qualquer conteúdo que exceda os limites do elemento */
+}
+
+main {
+  text-align: center; /* Alinha o texto e elementos inline ao centro */
+  max-width: 1200px; /* Define a largura máxima do main como 1200px */
+  width: 100%; /* Define a largura como 100% do container pai */
+  padding: 2rem; /* Adiciona preenchimento de 2rem em todos os lados */
+}
+
+h1 {
+  font-size: 3rem; /* Define o tamanho da fonte como 3rem (relativo ao tamanho base) */
+  font-weight: bold; /* Define o peso da fonte como negrito */
+  margin-bottom: 3rem; /* Adiciona margem inferior de 3rem */
+  text-shadow: 0 0 10px rgb(234, 4, 4); /* Adiciona sombra ao texto com cor vermelha */
+}
+
+section[aria-label="Perfis disponíveis"] {
+  display: flex; /* Usa flexbox para o layout da seção */
+  justify-content: center; /* Centraliza horizontalmente os itens filhos */
+}
+
+.profiles {
+  display: flex; /* Usa flexbox para o layout da lista de perfis */
+  gap: 0rem; /* Define o espaço entre itens flex como 0rem (sem espaço) */
+  list-style: none; /* Remove os marcadores padrão da lista */
+  padding: 0; /* Remove o preenchimento interno */
+  margin: 0; /* Remove as margens externas */
+}
+
+.profile-item {
+  display: flex;
+}
+
+.profile {
+  text-decoration: none; /* Remove qualquer decoração de texto, como sublinhado */
+  color: var(--text-color); /* Cor do texto via variável de tema */
+  display: flex; /* Usa flexbox para o layout do perfil */
+  flex-direction: column; /* Organiza os itens filhos em coluna */
+  align-items: center; /* Centraliza horizontalmente os itens filhos */
+  transition: transform 0.3s ease; /* Adiciona transição suave para transformações em 0.3s */
+}
+
+.profile:hover {
+  transform: scale(1.05); /* Aumenta o tamanho do elemento em 5% no hover */
+  text-shadow: 0 0 10px rgb(234, 4, 4); /* Adiciona sombra vermelha ao texto no hover */
+}
+
+.profile img {
+  width: 150px; /* Define a largura da imagem como 150px */
+  height: 150px; /* Define a altura da imagem como 150px */
+  border-radius: 10%; /* Torna a imagem circular com bordas arredondadas */
+  object-fit: cover; /* Ajusta a imagem para cobrir o container sem distorcer */
+  border: 3px solid transparent; /* Adiciona borda transparente de 3px */
+  transition: border-color 0.3s ease; /* Adiciona transição suave para a cor da borda */
+}
+
+.profile:hover img {
+  border-color: #f70505; /* Muda a cor da borda para vermelho no hover */
+}
+
+.profile figcaption {
+  margin-top: 0.5rem; /* Adiciona margem superior de 0.5rem */
+  font-size: 1.2rem; /* Define o tamanho da fonte como 1.2rem */
+  font-weight: 500; /* Define o peso da fonte como 500 (semi-negrito) */
+}
+
+body.light-mode h1,
+body.light-mode .profile figcaption,
+body.light-mode .profile {
+  color: #000000;
+}
+
+body.dark-mode h1,
+body.dark-mode .profile figcaption,
+body.dark-mode .profile {
+  color: #ffffff;
+}
+
+.action-bar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ef0808;
+  border: 1px solid var(--card-border);
+  border-radius: 34px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #0d0d0d;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.theme-switch input:checked + .slider {
+  background-color: var(--accent-color);
+}
+
+.theme-switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* ===== MEDIA QUERIES - RESPONSIVIDADE ===== */
+
+/* Celulares pequenos (até 480px) */
+@media (max-width: 480px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 1rem 0;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .profiles {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .profile img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+  }
+}
+
+/* Celulares médios (481px a 768px) */
+@media (max-width: 768px) and (min-width: 481px) {
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .profiles {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .profile img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .profile figcaption {
+    font-size: 1rem;
+  }
+}
+
+/* Tablets (769px a 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  main {
+    padding: 1.5rem;
+  }
+
+  .profiles {
+    gap: 1rem;
+  }
+
+  .profile img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .profile figcaption {
+    font-size: 1.1rem;
+  }
+}
+
+/* Maior que 900px - perfis na horizontal */
+@media (min-width: 901px) {
+  .profiles {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .profile {
+    flex-direction: column;
+  }
+
+  .profile img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Desktops (1025px em diante) */
+@media (min-width: 1025px) {
+  main {
+    padding: 2rem;
+  }
+
+  .profiles {
+    gap: 2rem;
+  }
+
+  .profile:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* Modo Paisagem em dispositivos menores */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .profiles {
+    gap: 1rem;
+  }
+
+  .profile img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
